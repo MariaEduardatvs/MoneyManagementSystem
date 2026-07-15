@@ -1,0 +1,95 @@
+# Money Management System
+
+## Project Description
+
+The Money Management System is a software engineering project developed using the Scrum framework. 
+
+The objective of the system is to help users manage their personal finances through a simple and intuitive platform.
+
+The system will provide the following core features:
+
+- Expense Tracking
+- Budget Monitoring
+- Subscription Monitoring
+- Savings Forecasting
+- Money Advice
+
+This project is being developed as part of the Software Engineering module.
+
+---
+
+# Technologies Used
+
+The following technologies and tools will be used during the project:
+
+- Git
+- GitHub
+- Scrum
+- Programming language: To be decided
+- Database: To be decided
+
+---
+
+# Team Members
+
+| Name | Role |
+|------|------|
+| Maria Eduarda Berti | Developer |
+| Piotr Konkol | Developer /  Scrum Master
+| Kripa Shrestha | Developer |
+
+---
+
+# Git Workflow
+
+The project follows a feature branching strategy.
+
+## Main Branches
+
+### main
+
+Contains the stable version of the project.
+
+### development
+
+Contains the latest integrated development work before merging into the main branch.
+
+## Feature Branches
+
+Each team member develops their assigned functionality in a separate feature branch.
+
+Examples:
+
+```
+feature/expense-tracking
+feature/budget-monitoring
+feature/subscription-monitoring
+```
+### Workflow
+
+1. Create a feature branch from **development**.
+2. Develop the assigned functionality.
+3. Submit a Pull Request to **development**.
+4. Review and test the implementation.
+5. Merge **development** into **main** when the sprint is completed.
+
+---
+# Configuration Instructions
+
+The project configuration will be defined during development.
+
+The README file will be updated as the project evolves with installation requirements, dependencies and execution instructions.
+
+---
+
+# Repository Structure
+
+```
+MoneyManagementSystem/
+
+README.md
+```
+
+Additional project files and source code will be added during future development sprints.
+
+---

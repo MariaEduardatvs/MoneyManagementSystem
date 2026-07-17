@@ -16,6 +16,11 @@ The system will provide the following core features:
 
 This project is being developed as part of the Software Engineering module.
 
+The project milestones are:
+1. Checkpoint 1: Scrum Planning
+2. Prototype Development
+3. Final Submission
+
 ---
 
 # Technologies Used
@@ -25,8 +30,9 @@ The following technologies and tools will be used during the project:
 - Git
 - GitHub
 - Scrum
-- Programming language: To be decided
-- Database: To be decided
+- Programming language: Python
+- Database: MySQL
+- Frontend: TBD
 
 ---
 
@@ -65,6 +71,7 @@ feature/expense-tracking
 feature/budget-monitoring
 feature/subscription-monitoring
 ```
+
 ### Workflow
 
 1. Create a feature branch from **development**.

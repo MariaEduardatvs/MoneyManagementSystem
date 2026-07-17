@@ -30,9 +30,8 @@ The following technologies and tools will be used during the project:
 - Git
 - GitHub
 - Scrum
-- Programming language: Python
+- Programming language (Front and backend): Python
 - Database: MySQL
-- Frontend: TBD
 
 ---
 

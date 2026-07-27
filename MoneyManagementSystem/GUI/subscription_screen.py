@@ -1,5 +1,8 @@
-#subscription_screen.py
-#Kripa Shrestha 24141356
+# MoneyManagementSystem 
+# Subscription Monitoring Prototype
+# subscription_screen.py
+# Kripa Shrestha 
+# 24141356
 
 
 # -- Import for the Tkinter library to create the GUI, 
@@ -22,7 +25,6 @@ class SubscriptionScreen:
         self.window.configure(bg="#F4F6F8")
 
         #Store subscriptions in a list
-        #(Currently unused until add/edit/delete functionality is implemented)
         self.subscriptions = []
 
         self.create_widgets() #gui widgets
@@ -97,14 +99,13 @@ class SubscriptionScreen:
         # -- Buttons -- #
 
         #Button to add a new subscription
-        # Command is commented out because the function has not been implemented yet.
         self.add_button = tk.Button(
             self.window,
             text="Add Subscription",
             width=20,
             bg="#4CAF50",
             fg="white",
-            #command=self.add_subscription
+            command=self.add_subscription
         )
 
         self.add_button.pack(pady=15)
@@ -150,27 +151,168 @@ class SubscriptionScreen:
         button_frame = tk.Frame(self.window, bg="#F4F6F8")
         button_frame.pack()
 
-        #Button for editing the selected subscription - functionality will be added later
+        #Button for editing the selected subscription 
         tk.Button(
             button_frame,
             text="Edit Selected",
             width=18,
             bg="#2196F3",
             fg="white",
-            #command=self.edit_subscription
+            command=self.edit_subscription
         ).grid(row=0, column=0, padx=10)
 
-        #Button for deleting the selected subscription - functionality will be added later
+        #Button for deleting the selected subscription
         tk.Button(
             button_frame,
             text="Delete Selected",
             width=18,
             bg="#F44336",
             fg="white",
-            #command=self.delete_subscription
+            command=self.delete_subscription
         ).grid(row=0, column=1, padx=10)
 
-    
+ # -- Add -- #
+
+    def add_subscription(self):
+
+        #Get user input from the form and remove extra spaces
+        name = self.name_entry.get().strip()
+        provider = self.provider_entry.get().strip()
+        cost = self.cost_entry.get().strip()
+        frequency = self.frequency.get()
+        renewal = self.date_entry.get().strip()
+
+        #Checking that all fields have been completed
+        if "" in [name, provider, cost, renewal]:
+
+            # Display a warning if any field is empty
+            messagebox.showwarning(
+                "Missing Information",
+                "Please complete all fields."
+            )
+            return
+
+        # Check that the cost entered is a valid number
+        try:
+            cost = float(cost)
+        except ValueError:
+            #Error displayed if the cost is invalid
+            messagebox.showerror(
+                "Invalid Cost",
+                "Please enter a valid number."
+            )
+            return
+        #Store the subscription cost for total calculations
+        self.subscriptions.append(cost)
+
+        #Add the subscription details to the table
+        self.tree.insert(
+            "",
+            tk.END,
+            values=(
+                name,
+                provider,
+                f"€{cost:.2f}",
+                frequency,
+                renewal
+            )
+        )
+
+        self.update_total() #Update the total monthly cost
+        self.clear_entries() #Clear the input fields to make it ready for the next entry
+
+    # -- Edit -- #
+
+    def edit_subscription(self):
+
+        selected = self.tree.selection()
+
+        #Check that a subscription has been selected
+        if not selected:
+
+            messagebox.showwarning(
+                "No Selection",
+                "Please select a subscription."
+            )
+            return
+        
+        #Get the values from the selected row
+        values = self.tree.item(selected)["values"]
+
+        #Display the selected values in the input fields
+        self.name_entry.delete(0, tk.END)
+        self.name_entry.insert(0, values[0])
+
+        self.provider_entry.delete(0, tk.END)
+        self.provider_entry.insert(0, values[1])
+
+        self.cost_entry.delete(0, tk.END)
+        self.cost_entry.insert(0, str(values[2]).replace("€", "")) #Removes the € symbol before displaying the cost
+
+        self.frequency.set(values[3]) #Set the billing frequency
+
+        #Display the payment date
+        self.date_entry.delete(0, tk.END)
+        self.date_entry.insert(0, values[4])
+
+        #Remove the selected row from the table so the edited version can then be added again
+        self.tree.delete(selected)
+
+    # -- Delete -- #
+
+    def delete_subscription(self):
+
+        selected = self.tree.selection()
+
+        #Check for if a subscription has been selected
+        if not selected:
+
+            messagebox.showwarning(
+                "No Selection",
+                "Please select a subscription."
+            )
+            return
+        
+        # Ask the user to confirm the deletion
+        answer = messagebox.askyesno(
+            "Delete Subscription",
+            "Are you sure you want to delete this subscription?"
+        )
+
+        if answer:
+
+            values = self.tree.item(selected)["values"] #Get the values from the selected row
+
+            cost = float(str(values[2]).replace("€", "")) #Convert the stored cost back to a float
+
+            # Remove the cost from the subscriptions list
+            if cost in self.subscriptions:
+                self.subscriptions.remove(cost)
+
+            self.tree.delete(selected) #Remove row from table
+
+            self.update_total() #Recalculate the total monthly cost
+
+    # -- Total -- #
+
+    def update_total(self):
+
+        # Add together all stored subscription costs
+        total = sum(self.subscriptions)
+
+        # Update the total cost label
+        self.total_label.config(
+            text=f"Total Monthly Cost: €{total:.2f}"
+        )
+
+    # -- Clear -- #
+    def clear_entries(self):
+        #Clear each text entry field
+        self.name_entry.delete(0, tk.END)
+        self.provider_entry.delete(0, tk.END)
+        self.cost_entry.delete(0, tk.END)
+        self.frequency.current(1) #Reset the billing frequency to monthly
+        self.date_entry.delete(0, tk.END) #Clear the payment date field
 
     def run(self):
         self.window.mainloop() #Keeps the application running until the user closes the window

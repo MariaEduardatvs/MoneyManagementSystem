@@ -64,7 +64,7 @@ class SubscriptionScreen:
 
         tk.Label(
             form,
-            text="Monthly Cost (€):",
+            text="Cost (€):",
             bg="#F4F6F8"
         ).grid(row=2, column=0, padx=10, pady=8)
 

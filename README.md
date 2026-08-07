@@ -23,8 +23,8 @@ The following technologies and tools will be used during the project:
 - Git
 - GitHub
 - Scrum
-- Programming language: To be decided
-- Database: To be decided
+- Programming language: Python
+- Database: N/A
 
 ---
 
@@ -88,7 +88,7 @@ Requirements:
 
 Clone repository:
 
-git clone repository-link
+git clone https://github.com/MariaEduardatvs/MoneyManagementSystem
 
 Run application:
 
@@ -117,6 +117,7 @@ Main.py
         test_budget.py
     - Documentation/
         Testing_Plan.pdf
+        MMSystemPresentationSlide.pptx
     - Screenshots/
 README.md
 ```

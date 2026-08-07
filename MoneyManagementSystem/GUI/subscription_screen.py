@@ -203,7 +203,10 @@ class SubscriptionScreen:
             )
             return
         #Store the subscription cost for total calculations
-        self.subscriptions.append(cost)
+        self.subscriptions.append({
+            "cost": cost,
+            "frequency": frequency
+        })
 
         #Add the subscription details to the table
         self.tree.insert(
@@ -255,8 +258,24 @@ class SubscriptionScreen:
         self.date_entry.delete(0, tk.END)
         self.date_entry.insert(0, values[4])
 
-        #Remove the selected row from the table so the edited version can then be added again
+        # Get the old cost and frequency
+        old_cost = float(str(values[2]).replace("€", ""))
+        old_frequency = values[3]
+
+        #Remove the old subscription from the list
+        for subscription in self.subscriptions:
+            if (
+                subscription["cost"] == old_cost and
+                subscription["frequency"] == old_frequency
+            ):
+                self.subscriptions.remove(subscription)
+                break
+
+        # Remove the selected row from the table
         self.tree.delete(selected)
+
+        # Update the monthly total after removing the old subscription
+        self.update_total()
 
     # -- Delete -- #
 
@@ -285,12 +304,15 @@ class SubscriptionScreen:
 
             cost = float(str(values[2]).replace("€", "")) #Convert the stored cost back to a float
 
-            # Remove the cost from the subscriptions list
-            if cost in self.subscriptions:
-                self.subscriptions.remove(cost)
+            frequency = values[3]
+
+            #removing the old subscription from the list too
+            for subscription in self.subscriptions:
+                if subscription["cost"] == cost and subscription["frequency"] == frequency:
+                    self.subscriptions.remove(subscription)
+                    break
 
             self.tree.delete(selected) #Remove row from table
-
             self.update_total() #Recalculate the total monthly cost
 
     # -- Total -- #
@@ -298,7 +320,20 @@ class SubscriptionScreen:
     def update_total(self):
 
         # Add together all stored subscription costs
-        total = sum(self.subscriptions)
+        total =  0
+
+        for subscription in self.subscriptions:
+            cost = subscription["cost"]
+            frequency = subscription["frequency"]
+
+            if frequency == "Weekly":
+                total += cost * 4
+
+            elif frequency == "Monthly":
+                total += cost
+
+            elif frequency == "Yearly":
+                total += cost / 12
 
         # Update the total cost label
         self.total_label.config(

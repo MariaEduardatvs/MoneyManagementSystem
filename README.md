@@ -2,7 +2,7 @@
 
 ## Project Description
 
-The Money Management System is a software engineering project developed using the Scrum framework. 
+The Money Management System is a software engineering project developed using the Scrum framework.
 
 The objective of the system is to help users manage their personal finances through a simple and intuitive platform.
 
@@ -11,8 +11,6 @@ The system will provide the following core features:
 - Expense Tracking
 - Budget Monitoring
 - Subscription Monitoring
-- Savings Forecasting
-- Money Advice
 
 This project is being developed as part of the Software Engineering module.
 
@@ -37,11 +35,11 @@ The following technologies and tools will be used during the project:
 
 # Team Members
 
-| Name | Role |
-|------|------|
-| Maria Eduarda Berti | Developer |
-| Piotr Konkol | Developer /  Scrum Master
-| Kripa Shrestha | Developer |
+| Name                | Role                     |
+| ------------------- | ------------------------ |
+| Maria Eduarda Berti | Developer                |
+| Piotr Konkol        | Developer / Scrum Master |
+| Kripa Shrestha      | Developer                |
 
 ---
 
@@ -80,11 +78,32 @@ feature/subscription-monitoring
 5. Merge **development** into **main** when the sprint is completed.
 
 ---
+
 # Configuration Instructions
 
-The project configuration will be defined during development.
+## Installation
 
-The README file will be updated as the project evolves with installation requirements, dependencies and execution instructions.
+Requirements:
+
+- Python
+- Tkinter
+- Pytest
+
+## How to Run
+
+Clone repository:
+
+git clone https://github.com/MariaEduardatvs/MoneyManagementSystem
+
+Run application:
+
+python main.py
+
+## Testing
+
+Run tests:
+
+python -m pytest tests -v
 
 ---
 
@@ -92,10 +111,51 @@ The README file will be updated as the project evolves with installation require
 
 ```
 MoneyManagementSystem/
-
+Main.py
+    - GUI/
+        subscription_screen.py
+        expense_screen.py
+        budget_screen.py
+    - tests/
+        test_subscription.py
+        test_expense.py
+        test_budget.py
+    - Documentation/
+        Testing_Plan.pdf
+        MMSystemPresentationSlide.pptx
+    - Screenshots/
 README.md
 ```
 
-Additional project files and source code will be added during future development sprints.
-
 ---
+
+## Features
+
+### Budget Management
+
+- Add budgets
+- Edit budgets
+- Delete budgets
+
+### Expense Tracking
+
+- Add expenses
+- Categorise expenses
+- Edit/Delete expenses
+
+### Subscription Monitoring
+
+- Add subscriptions
+- Calculate monthly subscription cost
+- Edit/Delete subscriptions
+
+## Branching Strategy
+
+main:
+Final stable version
+
+development:
+Integration branch
+
+feature:
+Individual feature development

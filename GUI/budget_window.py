@@ -67,6 +67,15 @@ class BudgetScreen:
                                        command=self.delete_budget)
         self.delete_button.grid(row=0, column=1, padx=10)
 
+ 
+    def validation_nr(self, value):
+        try:
+            num = float(value)
+            return num>= 0
+        except ValueError:
+            
+            return False
+        
     def add_budget(self):
         month = self.month_entry.get().strip()
         income = self.income_entry.get().strip() 
@@ -76,16 +85,17 @@ class BudgetScreen:
 
 
         if month == "" or income == "" or savings == "" or expenses == "":
-            messagebox.showwarning("Missing information, please fill in all fields.") 
+            messagebox.showwarning("error","Missing information, please fill in all fields.") 
             return
+        for field, name in [(income, "Income"), (savings, "Savings"), (expenses, "Expenses")]:
+            if not self.validation_nr(field):
+                messagebox.showwarning("Input Error", f"{name} must be a valid positive number.")
+                return
 
         self.budgets.append([month, income, savings, expenses])
         self.tree.insert("", tk.END,values=(month, income, savings, expenses))
 
-
-
-        messagebox.showinfo("Success")
-        messagebox.showinfo(f"Budget for {month} has been saved")
+        messagebox.showinfo("Sucess", f"Budget for {month} has been saved")
 
         self.month_entry.delete(0, tk.END) 
         self.income_entry.delete(0, tk.END)

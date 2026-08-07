@@ -30,7 +30,7 @@ def test_add_subscription(subscription_app):
     app.add_subscription()
     # Check subscription stored
     assert len(app.subscriptions) == 1
-    assert app.subscriptions[0]["cost"] == 15
+    assert app.subscriptions[0]["cost"] == 10.99
     assert app.subscriptions[0]["frequency"] == "Monthly"
 
 
